@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ════════════════════════════════════════════════════════════════
+         TTS Hub — Dark Design System
+         Primary: Deep violet-blue gradient
+         Accent: Neon cyan/teal
+    ════════════════════════════════════════════════════════════════ -->
+
+    <!-- Background -->
+    <Color x:Key="BackgroundDark">#0A0A14</Color>
+    <Color x:Key="BackgroundCard">#12121E</Color>
+    <Color x:Key="BackgroundCardHover">#1A1A2E</Color>
+    <Color x:Key="BackgroundInput">#16162A</Color>
+    <Color x:Key="BackgroundSurface">#0E0E1C</Color>
+
+    <!-- Primary violet-indigo -->
+    <Color x:Key="PrimaryColor">#7C3AED</Color>
+    <Color x:Key="PrimaryLight">#9D5AF5</Color>
+    <Color x:Key="PrimaryDark">#5B21B6</Color>
+    <Color x:Key="PrimaryGradientStart">#6C2FF7</Color>
+    <Color x:Key="PrimaryGradientEnd">#4F46E5</Color>
+
+    <!-- Accent cyan/teal -->
+    <Color x:Key="AccentColor">#22D3EE</Color>
+    <Color x:Key="AccentDim">#0891B2</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimary">#F0F0FF</Color>
+    <Color x:Key="TextSecondary">#A0A0C0</Color>
+    <Color x:Key="TextMuted">#60608A</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+
+    <!-- Status -->
+    <Color x:Key="SuccessColor">#10B981</Color>
+    <Color x:Key="WarningColor">#F59E0B</Color>
+    <Color x:Key="ErrorColor">#EF4444</Color>
+    <Color x:Key="InfoColor">#3B82F6</Color>
+
+    <!-- Borders / Dividers -->
+    <Color x:Key="BorderColor">#252540</Color>
+    <Color x:Key="BorderFocus">#7C3AED</Color>
+    <Color x:Key="DividerColor">#1E1E38</Color>
+
+    <!-- Engine badges -->
+    <Color x:Key="SupertonicBadge">#6C2FF7</Color>
+    <Color x:Key="PiperBadge">#0E7490</Color>
+
+</ResourceDictionary>

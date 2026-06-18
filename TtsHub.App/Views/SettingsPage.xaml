@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TtsHub.App.ViewModels"
+             x:Class="TtsHub.App.Views.SettingsPage"
+             x:DataType="vm:SettingsViewModel"
+             Title="Settings"
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0A0A14" Offset="0" />
+            <GradientStop Color="#0D0B1F" Offset="1" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16" Spacing="0">
+
+            <!-- ── Header ───────────────────────────────────────────────── -->
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,0,0,24">
+                <Button Grid.Column="0"
+                        Text="← Back"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource AccentColor}"
+                        FontFamily="InterMedium" FontSize="15"
+                        Padding="0" />
+                <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                    <Label Text="Settings" Style="{StaticResource HeadingLabel}" FontSize="24" />
+                    <Label Text="Configure TTS engines and voice models"
+                           Style="{StaticResource CaptionLabel}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- ── Supertonic-3 Engine ────────────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Engine header -->
+                    <HorizontalStackLayout Spacing="10">
+                        <Frame BackgroundColor="{StaticResource SupertonicBadge}"
+                               CornerRadius="8" Padding="10,6" HasShadow="False">
+                            <Label Text="⚡ Supertonic-3" FontFamily="InterBold"
+                                   FontSize="13" TextColor="White" />
+                        </Frame>
+                        <Label Text="English · Tiếng Việt"
+                               Style="{StaticResource BodyLabel}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <!-- Status -->
+                    <Frame BackgroundColor="{Binding SupertonicReady, Converter={StaticResource StatusBgConverter}}"
+                           CornerRadius="8" Padding="12,8" HasShadow="False">
+                        <Label Text="{Binding SupertonicStatus}"
+                               FontFamily="InterRegular" FontSize="13"
+                               TextColor="{Binding SupertonicReady, Converter={StaticResource StatusTextConverter}}" />
+                    </Frame>
+
+                    <!-- Model path -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="SUPERTONIC MODEL (.onnx)" Style="{StaticResource CaptionLabel}"
+                               CharacterSpacing="1.5" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Frame Grid.Column="0"
+                                   BackgroundColor="{StaticResource BackgroundInput}"
+                                   BorderColor="{StaticResource BorderColor}"
+                                   CornerRadius="10" Padding="8,4" HasShadow="False">
+                                <Entry Text="{Binding SupertonicModelPath}"
+                                       Style="{StaticResource EntryStyle}"
+                                       Placeholder="/path/to/supertonic-3.onnx"
+                                       HeightRequest="40" />
+                            </Frame>
+                            <Button Grid.Column="1"
+                                    Text="Browse"
+                                    Command="{Binding BrowseSupertonicModelCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="14,10" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- HuggingFace hint -->
+                    <Frame BackgroundColor="#0D1A0D" BorderColor="#1A3A1A"
+                           CornerRadius="8" Padding="12,8" HasShadow="False">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="📥 Download from HuggingFace"
+                                   FontFamily="InterSemiBold" FontSize="12"
+                                   TextColor="{StaticResource SuccessColor}" />
+                            <Label Text="huggingface.co/Supertone/supertonic"
+                                   FontFamily="InterRegular" FontSize="12"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Label Text="Required files: supertonic-3.onnx"
+                                   FontFamily="InterRegular" FontSize="11"
+                                   TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Piper Engine ───────────────────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16">
+                <VerticalStackLayout Spacing="16">
+
+                    <HorizontalStackLayout Spacing="10">
+                        <Frame BackgroundColor="{StaticResource PiperBadge}"
+                               CornerRadius="8" Padding="10,6" HasShadow="False">
+                            <Label Text="🎵 Piper TTS" FontFamily="InterBold"
+                                   FontSize="13" TextColor="White" />
+                        </Frame>
+                        <Label Text="中文 · Français · Deutsch · 日本語 · +"
+                               Style="{StaticResource BodyLabel}"
+                               VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <!-- Status -->
+                    <Frame BackgroundColor="{Binding PiperReady, Converter={StaticResource StatusBgConverter}}"
+                           CornerRadius="8" Padding="12,8" HasShadow="False">
+                        <Label Text="{Binding PiperStatus}"
+                               FontFamily="InterRegular" FontSize="13"
+                               TextColor="{Binding PiperReady, Converter={StaticResource StatusTextConverter}}" />
+                    </Frame>
+
+                    <!-- Piper binary -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="PIPER BINARY" Style="{StaticResource CaptionLabel}"
+                               CharacterSpacing="1.5" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Frame Grid.Column="0"
+                                   BackgroundColor="{StaticResource BackgroundInput}"
+                                   BorderColor="{StaticResource BorderColor}"
+                                   CornerRadius="10" Padding="8,4" HasShadow="False">
+                                <Entry Text="{Binding PiperBinaryPath}"
+                                       Style="{StaticResource EntryStyle}"
+                                       Placeholder="/path/to/piper"
+                                       HeightRequest="40" />
+                            </Frame>
+                            <Button Grid.Column="1"
+                                    Text="Browse"
+                                    Command="{Binding BrowsePiperBinaryCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="14,10" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Voices folder -->
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="VOICES FOLDER" Style="{StaticResource CaptionLabel}"
+                               CharacterSpacing="1.5" />
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                            <Frame Grid.Column="0"
+                                   BackgroundColor="{StaticResource BackgroundInput}"
+                                   BorderColor="{StaticResource BorderColor}"
+                                   CornerRadius="10" Padding="8,4" HasShadow="False">
+                                <Entry Text="{Binding PiperVoicesFolderPath}"
+                                       Style="{StaticResource EntryStyle}"
+                                       Placeholder="/path/to/piper-voices/"
+                                       HeightRequest="40" />
+                            </Frame>
+                            <Button Grid.Column="1"
+                                    Text="Browse"
+                                    Command="{Binding BrowsePiperVoicesFolderCommand}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    Padding="14,10" />
+                        </Grid>
+                    </VerticalStackLayout>
+
+                    <!-- Scan button + count -->
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Button Grid.Column="0"
+                                Text="🔍  Scan Voices"
+                                Command="{Binding ScanVoicesCommand}"
+                                Style="{StaticResource SecondaryButton}"
+                                HorizontalOptions="Start" />
+                        <Label Grid.Column="1"
+                               Text="{Binding DiscoveredVoiceCount, StringFormat='{0} voices found'}"
+                               Style="{StaticResource AccentLabel}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Discovered voices list -->
+                    <CollectionView ItemsSource="{Binding DiscoveredVoices}"
+                                    IsVisible="{Binding DiscoveredVoiceCount, Converter={StaticResource IsPositiveConverter}}"
+                                    HeightRequest="160">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="{StaticResource BackgroundSurface}"
+                                       BorderColor="{StaticResource BorderColor}"
+                                       CornerRadius="8" Padding="12,8"
+                                       HasShadow="False" Margin="0,2">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                            <Label Text="{Binding DisplayName}"
+                                                   FontFamily="InterMedium" FontSize="13"
+                                                   TextColor="{StaticResource TextPrimary}" />
+                                            <Label Text="{Binding LanguageDisplayName}"
+                                                   Style="{StaticResource CaptionLabel}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Language}"
+                                               FontFamily="InterSemiBold" FontSize="11"
+                                               TextColor="{StaticResource AccentColor}"
+                                               VerticalOptions="Center"
+                                               Padding="8,3"
+                                               BackgroundColor="{StaticResource PiperBadge}" />
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <!-- Piper install hint -->
+                    <Frame BackgroundColor="#0A0D1A" BorderColor="#1A1E3A"
+                           CornerRadius="8" Padding="12,8" HasShadow="False">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="📥 Get Piper binary"
+                                   FontFamily="InterSemiBold" FontSize="12"
+                                   TextColor="{StaticResource InfoColor}" />
+                            <Label Text="github.com/rhasspy/piper/releases"
+                                   FontFamily="InterRegular" FontSize="12"
+                                   TextColor="{StaticResource TextMuted}" />
+                            <Label Text="Voices: huggingface.co/rhasspy/piper-voices"
+                                   FontFamily="InterRegular" FontSize="12"
+                                   TextColor="{StaticResource TextMuted}" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Save button ─────────────────────────────────────────── -->
+            <Button Text="💾  Save Settings"
+                    Command="{Binding SaveCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    HorizontalOptions="Fill"
+                    Margin="0,0,0,12">
+                <Button.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#6C2FF7" Offset="0" />
+                        <GradientStop Color="#4F46E5" Offset="1" />
+                    </LinearGradientBrush>
+                </Button.Background>
+            </Button>
+
+            <!-- Save status toast -->
+            <Label Text="{Binding SaveStatus}"
+                   IsVisible="{Binding SaveStatus, Converter={StaticResource IsNotEmptyConverter}}"
+                   TextColor="{StaticResource SuccessColor}"
+                   FontFamily="InterSemiBold" FontSize="14"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,16" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

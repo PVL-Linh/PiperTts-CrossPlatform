@@ -1,0 +1,235 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:TtsHub.App.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:conv="using:Avalonia.Data.Converters"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="700"
+        x:Class="TtsHub.App.Views.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="TTS Hub"
+        Width="800" Height="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Background>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,100%">
+            <GradientStop Color="#0A0A14" Offset="0" />
+            <GradientStop Color="#0D0B1F" Offset="0.5" />
+            <GradientStop Color="#080812" Offset="1" />
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <!-- Global styles for this window -->
+    <Window.Styles>
+        <!-- Card Style -->
+        <Style Selector="Border.Card">
+            <Setter Property="Background" Value="{StaticResource BackgroundCardBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColorBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="20" />
+            <Setter Property="Margin" Value="0,0,0,16" />
+        </Style>
+        <!-- Button Style -->
+        <Style Selector="Button.Primary">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20,12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                    <GradientStop Color="#6C2FF7" Offset="0" />
+                    <GradientStop Color="#4F46E5" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <Style Selector="Button.Primary:pointerover /template/ ContentPresenter">
+            <Setter Property="Background">
+                <LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%">
+                    <GradientStop Color="#7C3AED" Offset="0" />
+                    <GradientStop Color="#5F56F5" Offset="1" />
+                </LinearGradientBrush>
+            </Setter>
+        </Style>
+        <!-- Secondary Button -->
+        <Style Selector="Button.Secondary">
+            <Setter Property="Background" Value="{StaticResource BackgroundInputBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BorderColorBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,8" />
+        </Style>
+        <!-- Headers -->
+        <Style Selector="TextBlock.H1">
+            <Setter Property="FontSize" Value="26" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        </Style>
+        <Style Selector="TextBlock.H2">
+            <Setter Property="FontSize" Value="16" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style Selector="TextBlock.Caption">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}" />
+        </Style>
+    </Window.Styles>
+
+    <ScrollViewer Padding="24">
+        <StackPanel Spacing="0">
+            
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="16">
+                    <Border Background="#6C2FF7" CornerRadius="12" Width="48" Height="48">
+                        <TextBlock Text="🔊" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="TTS Hub" Classes="H1" />
+                        <TextBlock Text="Text to Speech — AI Powered" Classes="Caption" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Border Background="{StaticResource SupertonicBadgeBrush}" CornerRadius="6" Padding="8,4"
+                            IsVisible="{Binding SupertonicReady}">
+                        <TextBlock Text="⚡ Supertonic" FontSize="11" FontWeight="SemiBold" Foreground="White" />
+                    </Border>
+                    <Border Background="{StaticResource PiperBadgeBrush}" CornerRadius="6" Padding="8,4"
+                            IsVisible="{Binding PiperReady}">
+                        <TextBlock Text="🎵 Piper" FontSize="11" FontWeight="SemiBold" Foreground="White" />
+                    </Border>
+                    <Button Command="{Binding NavigateToSettingsCommand}" Background="Transparent" Padding="8">
+                        <TextBlock Text="⚙" FontSize="20" Foreground="{StaticResource TextSecondaryBrush}" />
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Language & Voice -->
+            <Border Classes="Card">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,8">
+                        <TextBlock Grid.Column="0" Text="Language &amp; Voice" Classes="H2" Margin="0" />
+                        <!-- Auto-detect badge -->
+                        <Border Grid.Column="1" Background="#1A2A1A" BorderBrush="#22C55E" BorderThickness="1"
+                                CornerRadius="6" Padding="8,3"
+                                IsVisible="{Binding DetectedLanguageLabel, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                <TextBlock Text="✦" Foreground="#22C55E" FontSize="10" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding DetectedLanguageLabel}" Foreground="#22C55E" FontSize="11" FontWeight="SemiBold" />
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                    
+                    <Grid ColumnDefinitions="*,*">
+                        <!-- Language -->
+                        <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                            <TextBlock Text="LANGUAGE" Classes="Caption" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Languages}" 
+                                      SelectedItem="{Binding SelectedLanguage}"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DisplayName}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <!-- Voice -->
+                        <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                            <TextBlock Text="VOICE" Classes="Caption" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding AvailableVoices}" 
+                                      SelectedItem="{Binding SelectedVoice}"
+                                      HorizontalAlignment="Stretch">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding DisplayName}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+                    
+                    <TextBlock Text="🔮 Language auto-detects as you type"
+                               Foreground="#60608A" FontSize="11" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Text Input -->
+            <Border Classes="Card">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Text Input" Classes="H2" />
+                        <TextBlock Grid.Column="1" Text="{Binding CharCount, StringFormat='{}{0} chars'}" Classes="Caption" VerticalAlignment="Center" />
+                    </Grid>
+                    
+                    <TextBox Text="{Binding InputText}" 
+                             AcceptsReturn="True" TextWrapping="Wrap"
+                             Height="150" Background="{StaticResource BackgroundInputBrush}"
+                             BorderBrush="{StaticResource BorderColorBrush}"
+                             CornerRadius="8" Padding="12"
+                             Watermark="Enter text to synthesize...&#x0a;You can type in English, Tiếng Việt, 中文, or any language." />
+                </StackPanel>
+            </Border>
+
+            <!-- Speed Control -->
+            <Border Classes="Card">
+                <StackPanel>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Grid.Column="0" Text="Speed" Classes="H2" />
+                        <TextBlock Grid.Column="1" Text="{Binding SpeedLabel}" Foreground="{StaticResource AccentColorBrush}" FontWeight="SemiBold" />
+                    </Grid>
+                    <Slider Minimum="0.5" Maximum="2.0" Value="{Binding Speed}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+
+            <!-- Actions -->
+            <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,16">
+                <!-- Speak Button -->
+                <Button Grid.Column="0" Classes="Primary" Command="{Binding SpeakCommand}" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
+                        <TextBlock Text="🔊" />
+                        <TextBlock Text="{Binding StatusMessage}" />
+                    </StackPanel>
+                </Button>
+                <!-- Stop Button -->
+                <Button Grid.Column="1" Classes="Secondary" Command="{Binding StopPlaybackCommand}" Margin="0,0,8,0" IsVisible="{Binding IsPlaying}">
+                    <TextBlock Text="⏹" />
+                </Button>
+                <!-- Export Button -->
+                <Button Grid.Column="2" Classes="Secondary" Command="{Binding ExportAudioCommand}">
+                    <TextBlock Text="💾" />
+                </Button>
+            </Grid>
+
+            <!-- Progress -->
+            <ProgressBar Minimum="0" Maximum="1" Value="{Binding Progress}" IsIndeterminate="{Binding IsSynthesizing}" Margin="0,0,0,16" />
+
+            <!-- Waveform placeholder -->
+            <Border Classes="Card" IsVisible="{Binding IsPlaying}">
+                <StackPanel>
+                    <TextBlock Text="▶  Playing..." Foreground="{StaticResource AccentColorBrush}" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <ProgressBar IsIndeterminate="True" Height="20" />
+                </StackPanel>
+            </Border>
+
+            <!-- Status Bar -->
+            <Border Background="{StaticResource BackgroundCardBrush}" CornerRadius="8" Padding="16,12" BorderThickness="1" BorderBrush="{StaticResource BorderColorBrush}">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="ℹ️" VerticalAlignment="Center" />
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" />
+                </StackPanel>
+            </Border>
+            
+            <Border Background="#2A0F0F" BorderBrush="#EF4444" BorderThickness="1" CornerRadius="8" Padding="16,12" Margin="0,8,0,0" IsVisible="{Binding HasError}">
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="#EF4444" TextWrapping="Wrap" />
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</Window>

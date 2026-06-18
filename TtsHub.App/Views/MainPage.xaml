@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:TtsHub.App.ViewModels"
+             x:Class="TtsHub.App.Views.MainPage"
+             x:DataType="vm:MainViewModel"
+             Title=""
+             Shell.NavBarIsVisible="False">
+
+    <ContentPage.Background>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#0A0A14" Offset="0" />
+            <GradientStop Color="#0D0B1F" Offset="0.5" />
+            <GradientStop Color="#080812" Offset="1" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,16" Spacing="0">
+
+            <!-- ── Header ───────────────────────────────────────────────── -->
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <!-- Logo + title row -->
+                    <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                        <Frame BackgroundColor="#6C2FF7"
+                               CornerRadius="12" Padding="8"
+                               HasShadow="False" WidthRequest="44" HeightRequest="44">
+                            <Label Text="🔊" FontSize="22" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Frame>
+                        <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                            <Label Text="TTS Hub"
+                                   Style="{StaticResource HeadingLabel}"
+                                   FontSize="26" />
+                            <Label Text="Text to Speech — AI Powered"
+                                   Style="{StaticResource CaptionLabel}" />
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Engine status + settings button -->
+                <HorizontalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+                    <!-- Supertonic badge -->
+                    <Frame BackgroundColor="{StaticResource SupertonicBadge}"
+                           CornerRadius="8" Padding="8,4" HasShadow="False"
+                           Opacity="{Binding SupertonicReady, Converter={StaticResource BoolToOpacityConverter}}">
+                        <Label Text="⚡ Supertonic" FontSize="11"
+                               FontFamily="InterSemiBold" TextColor="White" />
+                    </Frame>
+                    <!-- Piper badge -->
+                    <Frame BackgroundColor="{StaticResource PiperBadge}"
+                           CornerRadius="8" Padding="8,4" HasShadow="False"
+                           Opacity="{Binding PiperReady, Converter={StaticResource BoolToOpacityConverter}}">
+                        <Label Text="🎵 Piper" FontSize="11"
+                               FontFamily="InterSemiBold" TextColor="White" />
+                    </Frame>
+                    <!-- Settings -->
+                    <ImageButton Command="{Binding NavigateToSettingsCommand}"
+                                 CornerRadius="10"
+                                 BackgroundColor="{StaticResource BackgroundCard}"
+                                 Padding="10"
+                                 WidthRequest="44" HeightRequest="44">
+                        <ImageButton.Source>
+                            <FontImageSource Glyph="⚙" FontFamily="InterRegular"
+                                            Size="22" Color="{StaticResource TextSecondary}" />
+                        </ImageButton.Source>
+                    </ImageButton>
+                </HorizontalStackLayout>
+            </Grid>
+
+            <!-- ── Language & Voice selectors ───────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="Language &amp; Voice" Style="{StaticResource SubheadingLabel}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <!-- Language picker -->
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="LANGUAGE" Style="{StaticResource CaptionLabel}"
+                                   CharacterSpacing="1.5" />
+                            <Frame BackgroundColor="{StaticResource BackgroundInput}"
+                                   BorderColor="{StaticResource BorderColor}"
+                                   CornerRadius="10" Padding="4,2" HasShadow="False">
+                                <Picker Style="{StaticResource PickerStyle}"
+                                        ItemsSource="{Binding Languages}"
+                                        SelectedItem="{Binding SelectedLanguage}"
+                                        ItemDisplayBinding="{Binding DisplayName}"
+                                        HeightRequest="44" />
+                            </Frame>
+                            <!-- Engine tag -->
+                            <Label Text="{Binding SelectedLanguage.EngineBadge}"
+                                   Style="{StaticResource AccentLabel}"
+                                   IsVisible="{Binding SelectedLanguage, Converter={StaticResource IsNotNullConverter}}" />
+                        </VerticalStackLayout>
+
+                        <!-- Voice picker -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="VOICE" Style="{StaticResource CaptionLabel}"
+                                   CharacterSpacing="1.5" />
+                            <Frame BackgroundColor="{StaticResource BackgroundInput}"
+                                   BorderColor="{StaticResource BorderColor}"
+                                   CornerRadius="10" Padding="4,2" HasShadow="False">
+                                <Picker Style="{StaticResource PickerStyle}"
+                                        ItemsSource="{Binding AvailableVoices}"
+                                        SelectedItem="{Binding SelectedVoice}"
+                                        ItemDisplayBinding="{Binding DisplayName}"
+                                        HeightRequest="44" />
+                            </Frame>
+                            <Label Text="{Binding SelectedVoice.Description}"
+                                   Style="{StaticResource CaptionLabel}"
+                                   LineBreakMode="TailTruncation"
+                                   IsVisible="{Binding SelectedVoice, Converter={StaticResource IsNotNullConverter}}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Auto-detect button -->
+                    <Button Text="🔍  Auto-detect Language"
+                            Command="{Binding AutoDetectLanguageCommand}"
+                            Style="{StaticResource SecondaryButton}"
+                            HorizontalOptions="Start" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Text input ────────────────────────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Text Input"
+                               Style="{StaticResource SubheadingLabel}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding CharCount, StringFormat='{0} chars'}"
+                               Style="{StaticResource CaptionLabel}"
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <Frame BackgroundColor="{StaticResource BackgroundInput}"
+                           BorderColor="{StaticResource BorderColor}"
+                           CornerRadius="12" Padding="0" HasShadow="False"
+                           HeightRequest="180">
+                        <Editor Text="{Binding InputText}"
+                                Style="{StaticResource EditorStyle}"
+                                Placeholder="Enter text to synthesize…&#x0a;&#x0a;You can type in English, Tiếng Việt, 中文, or any language."
+                                AutoSize="Disabled"
+                                Margin="12,8" />
+                    </Frame>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Speed control ─────────────────────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Speed"
+                               Style="{StaticResource SubheadingLabel}" />
+                        <Label Grid.Column="1"
+                               Text="{Binding SpeedLabel}"
+                               Style="{StaticResource AccentLabel}"
+                               FontSize="16" VerticalOptions="Center" />
+                    </Grid>
+                    <Slider Value="{Binding Speed}"
+                            Minimum="0.5" Maximum="2.0"
+                            Style="{StaticResource SliderStyle}" />
+                    <Grid ColumnDefinitions="*,*,*">
+                        <Label Grid.Column="0" Text="0.5×" Style="{StaticResource CaptionLabel}" HorizontalOptions="Start" />
+                        <Label Grid.Column="1" Text="Normal" Style="{StaticResource CaptionLabel}" HorizontalOptions="Center" />
+                        <Label Grid.Column="2" Text="2.0×" Style="{StaticResource CaptionLabel}" HorizontalOptions="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Action buttons ────────────────────────────────────────── -->
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,0,0,16">
+                <!-- Speak / Stop -->
+                <Button Grid.Column="0"
+                        Text="{Binding IsSynthesizing, Converter={StaticResource SpeakButtonTextConverter}}"
+                        Command="{Binding SpeakCommand}"
+                        Style="{StaticResource PrimaryButton}"
+                        HorizontalOptions="Fill">
+                    <Button.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#6C2FF7" Offset="0" />
+                            <GradientStop Color="#4F46E5" Offset="1" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <!-- Stop -->
+                <Button Grid.Column="1"
+                        Text="⏹"
+                        Command="{Binding StopPlaybackCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        IsVisible="{Binding IsPlaying}"
+                        WidthRequest="50" />
+
+                <!-- Export -->
+                <Button Grid.Column="2"
+                        Text="💾"
+                        Command="{Binding ExportAudioCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        WidthRequest="50" />
+            </Grid>
+
+            <!-- ── Progress bar ───────────────────────────────────────────── -->
+            <ProgressBar Progress="{Binding Progress}"
+                         Style="{StaticResource ProgressBarStyle}"
+                         IsVisible="{Binding IsSynthesizing}"
+                         Margin="0,0,0,12" />
+
+            <!-- ── Waveform visualizer ────────────────────────────────────── -->
+            <Frame Style="{StaticResource CardFrame}" Margin="0,0,0,16"
+                   IsVisible="{Binding IsPlaying}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="▶  Playing…" Style="{StaticResource AccentLabel}" />
+                    <HorizontalStackLayout Spacing="3" HeightRequest="44"
+                                           HorizontalOptions="Center">
+                        <BindableLayout.ItemsSource>
+                            <Binding Path="WaveBars" />
+                        </BindableLayout.ItemsSource>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate>
+                                <BoxView WidthRequest="6"
+                                         HeightRequest="{Binding Height}"
+                                         CornerRadius="3"
+                                         VerticalOptions="Center"
+                                         Color="#7C3AED">
+                                    <BoxView.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="#22D3EE" Offset="0" />
+                                            <GradientStop Color="#6C2FF7" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </BoxView.Background>
+                                </BoxView>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- ── Status bar ─────────────────────────────────────────────── -->
+            <Frame BackgroundColor="{StaticResource BackgroundCard}"
+                   BorderColor="{Binding HasError, Converter={StaticResource ErrorBorderConverter}}"
+                   CornerRadius="12" Padding="16,12" HasShadow="False"
+                   Margin="0,0,0,8">
+                <HorizontalStackLayout Spacing="8">
+                    <Label Text="{Binding HasError, Converter={StaticResource StatusIconConverter}}"
+                           FontSize="16" VerticalOptions="Center" />
+                    <Label Text="{Binding StatusMessage}"
+                           Style="{StaticResource BodyLabel}"
+                           VerticalOptions="Center"
+                           LineBreakMode="TailTruncation"
+                           HorizontalOptions="FillAndExpand" />
+                </HorizontalStackLayout>
+            </Frame>
+
+            <!-- ── Error detail ───────────────────────────────────────────── -->
+            <Frame BackgroundColor="#1A0A0A"
+                   BorderColor="{StaticResource ErrorColor}"
+                   CornerRadius="12" Padding="16,12" HasShadow="False"
+                   IsVisible="{Binding HasError}"
+                   Margin="0,0,0,8">
+                <Label Text="{Binding ErrorMessage}"
+                       TextColor="{StaticResource ErrorColor}"
+                       FontFamily="InterRegular"
+                       FontSize="13" />
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

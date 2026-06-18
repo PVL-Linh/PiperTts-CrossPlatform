@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:conv="clr-namespace:TtsHub.App.Converters">
+
+    <!-- ── Value Converters ─────────────────────────────────────────────── -->
+    <conv:BoolToOpacityConverter x:Key="BoolToOpacityConverter" />
+    <conv:IsNotNullConverter x:Key="IsNotNullConverter" />
+    <conv:IsNotEmptyConverter x:Key="IsNotEmptyConverter" />
+    <conv:IsPositiveConverter x:Key="IsPositiveConverter" />
+    <conv:InverseBoolConverter x:Key="InverseBoolConverter" />
+    <conv:SpeakButtonTextConverter x:Key="SpeakButtonTextConverter" />
+    <conv:ErrorBorderConverter x:Key="ErrorBorderConverter" />
+    <conv:StatusBgConverter x:Key="StatusBgConverter" />
+    <conv:StatusTextConverter x:Key="StatusTextConverter" />
+    <conv:StatusIconConverter x:Key="StatusIconConverter" />
+
+    <!-- ── Base page style ─────────────────────────────────────────────── -->
+    <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundDark}" />
+    </Style>
+
+    <Style TargetType="Shell" ApplyToDerivedTypes="True">
+        <Setter Property="Shell.BackgroundColor" Value="{StaticResource BackgroundDark}" />
+        <Setter Property="Shell.ForegroundColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="Shell.NavBarHasShadow" Value="False" />
+    </Style>
+
+    <!-- ── Label styles ─────────────────────────────────────────────────── -->
+    <Style x:Key="HeadingLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterBold" />
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+    </Style>
+
+    <Style x:Key="SubheadingLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+    </Style>
+
+    <Style x:Key="BodyLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource TextSecondary}" />
+    </Style>
+
+    <Style x:Key="CaptionLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="{StaticResource TextMuted}" />
+    </Style>
+
+    <Style x:Key="AccentLabel" TargetType="Label">
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="TextColor" Value="{StaticResource AccentColor}" />
+    </Style>
+
+    <!-- ── Card frame ───────────────────────────────────────────────────── -->
+    <Style x:Key="CardFrame" TargetType="Frame">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundCard}" />
+        <Setter Property="BorderColor" Value="{StaticResource BorderColor}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="HasShadow" Value="False" />
+    </Style>
+
+    <!-- ── Primary button ───────────────────────────────────────────────── -->
+    <Style x:Key="PrimaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="TextColor" Value="{StaticResource TextOnPrimary}" />
+        <Setter Property="FontFamily" Value="InterSemiBold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="24,14" />
+        <Setter Property="MinimumHeightRequest" Value="50" />
+    </Style>
+
+    <Style x:Key="SecondaryButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundCard}" />
+        <Setter Property="TextColor" Value="{StaticResource AccentColor}" />
+        <Setter Property="FontFamily" Value="InterMedium" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="BorderColor" Value="{StaticResource AccentDim}" />
+        <Setter Property="BorderWidth" Value="1.5" />
+        <Setter Property="Padding" Value="20,12" />
+    </Style>
+
+    <Style x:Key="DangerButton" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource ErrorColor}" />
+        <Setter Property="FontFamily" Value="InterMedium" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="BorderColor" Value="{StaticResource ErrorColor}" />
+        <Setter Property="BorderWidth" Value="1" />
+        <Setter Property="Padding" Value="14,8" />
+    </Style>
+
+    <!-- ── Text input ───────────────────────────────────────────────────── -->
+    <Style x:Key="EditorStyle" TargetType="Editor">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundInput}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+    </Style>
+
+    <Style x:Key="EntryStyle" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundInput}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+    </Style>
+
+    <!-- ── Picker ────────────────────────────────────────────────────────── -->
+    <Style x:Key="PickerStyle" TargetType="Picker">
+        <Setter Property="BackgroundColor" Value="{StaticResource BackgroundInput}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimary}" />
+        <Setter Property="TitleColor" Value="{StaticResource TextMuted}" />
+        <Setter Property="FontFamily" Value="InterRegular" />
+        <Setter Property="FontSize" Value="14" />
+    </Style>
+
+    <!-- ── Progress bar ─────────────────────────────────────────────────── -->
+    <Style x:Key="ProgressBarStyle" TargetType="ProgressBar">
+        <Setter Property="ProgressColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource BorderColor}" />
+        <Setter Property="HeightRequest" Value="4" />
+    </Style>
+
+    <!-- ── Slider ────────────────────────────────────────────────────────── -->
+    <Style x:Key="SliderStyle" TargetType="Slider">
+        <Setter Property="MinimumTrackColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="MaximumTrackColor" Value="{StaticResource BorderColor}" />
+        <Setter Property="ThumbColor" Value="{StaticResource AccentColor}" />
+    </Style>
+
+    <!-- ── Switch ────────────────────────────────────────────────────────── -->
+    <Style TargetType="Switch">
+        <Setter Property="OnColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="ThumbColor" Value="{StaticResource AccentColor}" />
+    </Style>
+
+    <!-- ── Separator ─────────────────────────────────────────────────────── -->
+    <Style x:Key="Separator" TargetType="BoxView">
+        <Setter Property="Color" Value="{StaticResource DividerColor}" />
+        <Setter Property="HeightRequest" Value="1" />
+    </Style>
+
+</ResourceDictionary>
